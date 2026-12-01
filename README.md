@@ -59,27 +59,11 @@
 | 39 | 多店铺总控台 | [打开演示](https://zarockfat.github.io/zgg-ai-console-templates/templates/39-store-fleet/) | ✅ 可用 |
 | 40 | AI 运营指挥中枢 | [打开演示](https://zarockfat.github.io/zgg-ai-console-templates/templates/40-ops-nexus/) | ✅ 可用 |
 
-## 复用方式
+## 怎么改成自己的？
 
-```
-zgg-ai-console-templates/
-├── index.html                 合集首页（轻量入口）
-├── templates/
-│   └── 01-ops-monitor/        一个文件夹 = 一套模板，可单独拷走使用
-│       ├── css/kit.css        共用设计层（每套模板带同一份）
-│       ├── css/app.css      本模板布局
-│       └── js/                mock-data.js / map.js / app.js
-├── ROADMAP.md                 40 套模板的设计方向
-├── docs/                      风格笔记、路线图数据与生成脚本、新对话启动说明
-├── CREDITS.md                 作者与第三方字体许可
-└── LICENSE                    MIT
-```
+选好模板后，把编号和想改的地方告诉 AI。比如：
 
-- **拿走一套**：复制对应的模板文件夹即可运行，不依赖合集其他部分。
-- **共用结构，各自配色**：每套模板带同一份 `css/kit.css`（面板、状态灯、按钮、长文排版），配色和字体令牌按各自的风格参考在模板里覆盖。
-- **新增模板**：复制一个已有模板文件夹，保留 `kit.css`，重写页面布局和 `mock-data.js`，再在首页加一张卡片。
-
-每套模板的启动、替换数据和接入真实接口的方法见各自目录下的 `README.md`。
+> 帮我复制一份 02 号「商品图质检与返修台」，把标题改成「我的咖啡机质检台」，示例商品换成咖啡机。改好后打开给我看。
 
 ## 许可
 
