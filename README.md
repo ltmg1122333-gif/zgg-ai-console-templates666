@@ -2,7 +2,7 @@
 
 作者：[张滚滚](https://github.com/zarockfat)。这是一套开源 AI 电商中控台模板库，包含 40 套可以直接用浏览器打开的电商工作台，覆盖选品、上架、广告、履约和财务，内置本地演示数据。
 
-**[打开在线模板库](https://zarockfat.github.io/zgg-ai-console-templates/)**　·　[下载全部模板 ZIP](https://github.com/zarockfat/zgg-ai-console-templates/archive/refs/heads/main.zip)
+**[打开在线模板库](https://zarockfat.github.io/zgg-ai-console-templates/)**
 
 [![模板库首页，包含作者署名、业务分类与模板预览卡](docs/homepage.jpg)](https://zarockfat.github.io/zgg-ai-console-templates/)
 
