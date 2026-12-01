@@ -8,9 +8,14 @@
 
 ## 怎么用？
 
-把下面这句话发给你常用的 AI，把「商品图质检」换成你的需求：
+把这句话发给 AI：
 
-> 我想做商品图质检，请从张滚滚的模板库 https://github.com/zarockfat/zgg-ai-console-templates 挑一套适合我的模板，发我预览链接。如果你能编辑项目，就直接帮我把模板加进去。
+> 帮我找到张滚滚的开源 AI 电商中控台模版库（https://github.com/zarockfat/zgg-ai-console-templates）。如果你能操作项目文件，就帮我获取它。然后先发全部模板的预览地址，告诉我怎么选，等我选好再动手。
+
+**第一次打开，先[预览全部 40 套模板](https://zarockfat.github.io/zgg-ai-console-templates/)。** 点卡片看实际页面，记下喜欢的编号或名称，再选一种用法告诉 AI：
+
+- **新建工作台**：「用 02 号模板，帮我做一个咖啡机商品图质检台。」
+- **改造已有中控台**：在 AI 里打开你自己的项目，然后说：「按 01 号模板的风格改我的经营看板，保留现有功能和数据接口。」
 
 ## 进度
 
@@ -58,12 +63,6 @@
 | 38 | 经营利润看板 | [打开演示](https://zarockfat.github.io/zgg-ai-console-templates/templates/38-pnl-board/) | ✅ 可用 |
 | 39 | 多店铺总控台 | [打开演示](https://zarockfat.github.io/zgg-ai-console-templates/templates/39-store-fleet/) | ✅ 可用 |
 | 40 | AI 运营指挥中枢 | [打开演示](https://zarockfat.github.io/zgg-ai-console-templates/templates/40-ops-nexus/) | ✅ 可用 |
-
-## 怎么改成自己的？
-
-选好模板后，把编号和想改的地方告诉 AI。比如：
-
-> 帮我复制一份 02 号「商品图质检与返修台」，把标题改成「我的咖啡机质检台」，示例商品换成咖啡机。改好后打开给我看。
 
 ## 许可
 
