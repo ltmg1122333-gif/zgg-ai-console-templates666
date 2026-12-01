@@ -6,30 +6,11 @@
 
 [![模板库首页，包含作者署名、业务分类与模板预览卡](docs/homepage.jpg)](https://zarockfat.github.io/zgg-ai-console-templates/)
 
-## 怎么在自己的 AI 里用？
+## 怎么用？
 
-**想直接看页面，点[在线模板库](https://zarockfat.github.io/zgg-ai-console-templates/)就能用。想让 AI 帮你挑一套或改成自己的工作台，把下面对应的话发给它即可。** 网页模板本身无需安装依赖，也无需 API Key。
+把下面这句话发给你常用的 AI，把「商品图质检」换成你的需求：
 
-### 我用豆包、DeepSeek、Kimi、通义千问、ChatGPT、Claude 或 Gemini 聊天
-
-打开新对话，如果有「联网搜索」或「浏览网页」，先开启。把下面这句话发过去，把「商品图片质检」换成你自己的需求：
-
-> 帮我找到张滚滚的开源AI电商中控台模版库。官方项目是 https://github.com/zarockfat/zgg-ai-console-templates ，在线目录是 https://zarockfat.github.io/zgg-ai-console-templates/ 。我做商品图片质检，请从目录里挑最合适的一套，告诉我编号、推荐理由，并把能直接打开的演示链接发给我。
-
-点 AI 回复里的演示链接就能体验。比如这个需求对应 [02 商品图质检与返修台](https://zarockfat.github.io/zgg-ai-console-templates/templates/02-image-qc/)。如果当前聊天窗口读不了外部链接，直接点在线目录也能选。想把页面改成自己的，使用下面的项目模式。
-
-### 我用 TRAE、Qoder、Cursor、Codex 或 Claude Code 做项目
-
-1. 在工具里打开一个空文件夹作为工作区；如果使用云端编程环境，就新建工作区。选择能编辑文件、运行命令的 Agent 或编程模式。
-2. **复制下面的指令发给 AI。** 它会从公开仓库取回项目。如果工具弹出联网或执行命令的提示，核对仓库地址后允许即可。
-
-   > 请在当前工作区获取张滚滚的开源AI电商中控台模版库。仓库地址是 https://github.com/zarockfat/zgg-ai-console-templates 。请直接执行 git clone https://github.com/zarockfat/zgg-ai-console-templates.git 。如果工作区里已有这份项目，就使用现有副本。找到 02 商品图质检与返修台（templates/02-image-qc/），启动静态网页预览，并把能在我的浏览器中打开的模板预览地址发给我。
-
-3. 看到页面后，**在同一个对话里继续说你想改什么**。例如：
-
-   > 请把 02 号模板复制一份作为我的咖啡机质检台，把示例商品换成「便携咖啡机」，保留点选图片问题和复检的操作。改好后打开新页面，让我点一下试试。
-
-这样得到的是你工作区里可以继续修改的一份项目。云端工具请打开它提供的预览入口；纯聊天模式要实际修改项目，需要切换到支持文件编辑的工作区。
+> 我想做商品图质检，请从张滚滚的模板库 https://github.com/zarockfat/zgg-ai-console-templates 挑一套适合我的模板，发我预览链接。如果你能编辑项目，就直接帮我把模板加进去。
 
 ## 进度
 
