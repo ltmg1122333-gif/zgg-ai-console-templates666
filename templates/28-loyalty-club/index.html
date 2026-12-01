@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>28 · 会员积分与权益</title>
+    <link rel="stylesheet" href="css/kit.css" />
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <span class="brand">28 / 会员积分与权益</span
+        ><span class="demo">DEMO · 演示数据</span
+        ><button id="reset">重置演示</button>
+      </header>
+      <main class="club">
+        <aside class="card list">
+          <h2>会员名册</h2>
+          <input
+            id="search"
+            type="search"
+            placeholder="搜索会员"
+            aria-label="搜索会员"
+          />
+          <div id="members"></div>
+        </aside>
+        <section class="card profile">
+          <div class="portrait">
+            <canvas
+              id="cafe"
+              width="640"
+              height="430"
+              aria-label="暖光咖啡馆"
+            ></canvas>
+            <div class="identity">
+              <small id="risk"></small>
+              <div id="nameLine">
+                <svg
+                  viewBox="0 0 64 88"
+                  class="laurel"
+                  aria-hidden="true"
+                ></svg>
+                <h1 id="name"></h1>
+                <svg
+                  viewBox="0 0 64 88"
+                  class="laurel reverse"
+                  aria-hidden="true"
+                ></svg>
+              </div>
+              <b id="tier"></b>
+              <p id="pref"></p>
+              <button class="glass" id="achieve"></button>
+            </div>
+          </div>
+          <div class="stats" id="stats"></div>
+          <div class="favorite">
+            <div id="favArt"></div>
+            <div>
+              <small>最爱</small>
+              <h2 id="fav"></h2>
+              <span id="times"></span>
+            </div>
+            <button class="glass" id="cycle" aria-label="切换偏好商品">
+              ⇄
+            </button>
+          </div>
+        </section>
+        <aside id="operations" class="card">
+          <h2>会员服务</h2>
+          <div id="coupons"></div>
+          <p class="note" id="limit"></p>
+          <button class="glass" id="upgrade">升级到黑卡</button
+          ><button class="glass" id="community"></button>
+          <h3>最近互动</h3>
+          <div id="timeline"></div>
+        </aside>
+      </main>
+      <nav class="mobileOps">
+        <button data-op="coupon">发券</button
+        ><button data-op="upgrade">升级</button
+        ><button data-op="join">社群</button>
+      </nav>
+      <p class="liveMsg" role="status" id="msg"></p>
+      <svg width="0" height="0" aria-hidden="true">
+        <defs>
+          <filter id="lens" x="0%" y="0%" width="100%" height="100%">
+            <feImage id="disp" result="map" preserveAspectRatio="none" />
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="map"
+              scale="7"
+              xChannelSelector="R"
+              yChannelSelector="G"
+            />
+          </filter>
+        </defs>
+      </svg>
+      <footer>
+        <span>全部数据均为本地模拟</span
+        ><a href="../../index.html">← 返回模板合集</a>
+      </footer>
+    </div>
+    <dialog id="dialog">
+      <button id="close" class="close" aria-label="关闭">关闭 ×</button>
+      <div id="dialogBody"></div>
+    </dialog>
+    <script src="js/mock-data.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

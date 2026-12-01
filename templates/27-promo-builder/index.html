@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>27 · 优惠玩法配置器</title>
+    <link rel="stylesheet" href="css/kit.css" />
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <span class="brand">27 / 优惠玩法配置器</span
+        ><span class="demo">DEMO · 演示数据</span
+        ><button id="reset">重置演示</button>
+      </header>
+      <main>
+        <div class="stage">
+          <article id="form" class="card">
+            <div id="content"></div>
+            <div class="actions">
+              <button id="back">← 上一步</button
+              ><button id="forward" class="primary"></button>
+            </div>
+            <p class="liveMsg" id="hint" aria-live="polite"></p>
+            <div class="cancelBox">
+              <button id="cancel" class="chip">取消活动</button>
+            </div>
+          </article>
+          <aside id="dots" aria-label="步骤进度"></aside>
+        </div>
+      </main>
+      <footer>
+        <span>全部数据均为本地模拟</span
+        ><a href="../../index.html">← 返回模板合集</a>
+      </footer>
+    </div>
+    <dialog id="dialog">
+      <button id="close" class="close" aria-label="关闭">关闭 ×</button>
+      <div id="dialogBody"></div>
+    </dialog>
+    <script src="js/mock-data.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

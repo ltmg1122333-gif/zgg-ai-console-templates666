@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>23 · 归因漏斗分析台</title><link rel="stylesheet" href="css/kit.css"><link rel="stylesheet" href="css/app.css"></head>
+<body><main><section class="hero">
+<header><div class="wordmark">Blue<br>Funnel</div><span class="edition">23 / 归因分析</span><div class="tools"><span class="demo">DEMO · 演示数据</span><button id="menu" aria-label="打开菜单" aria-haspopup="dialog">☰</button></div></header>
+<div class="lead"><div><h1>归因漏斗分析台</h1><p>从曝光到复购，追踪五个渠道的转化。</p></div><svg class="mesh" viewBox="0 0 400 140" aria-hidden="true" id="mesh"></svg></div>
+<div class="controls"><div class="ranges" aria-label="统计周期"><button data-range="7d">7 天</button><button data-range="30d">30 天</button></div><span id="context" role="status"></span></div>
+<div id="funnel" aria-label="阶段漏斗"></div>
+<div class="insight"><div><small>最大阶段流失</small><div id="worst"></div></div><p>跨渠道归因<br>五阶段转化<br>本地分析报告</p></div></section>
+<section class="detail" id="detail"><button class="sheetBtn" id="sheetBtn" aria-expanded="false">展开渠道明细 ↑</button><div class="cardBody"><div class="cardTitle"><small>渠道明细</small><h2 id="stageTitle"></h2><p id="basis"></p></div><table><thead><tr><th>渠道</th><th>阶段量</th><th>环节转化率</th></tr></thead><tbody></tbody></table><button id="export" aria-label="导出当前阶段 CSV" title="导出当前阶段 CSV">↗</button></div></section>
+</main><footer><span>全部数据均为本地模拟</span><a href="../../index.html">← 返回模板合集</a></footer>
+<dialog id="drawer"><div class="drawerHead">工作台菜单<button id="close" aria-label="关闭菜单">×</button></div><nav><button id="goChart">查看阶段漏斗</button><button id="goDetail">查看渠道明细</button><button id="reset">重置演示</button><a href="../../index.html">返回模板合集 ↗</a></nav></dialog>
+<script src="js/mock-data.js"></script><script src="js/app.js"></script></body></html>

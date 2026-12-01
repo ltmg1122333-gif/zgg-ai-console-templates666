@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>广告投放驾驶舱 · AI Console</title>
+    <link rel="stylesheet" href="css/kit.css" />
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body>
+    <header class="shell">
+      <a href="../../index.html" aria-label="返回模板合集"
+        ><i class="brand" aria-hidden="true"><b></b><b></b><b></b></i> Growth
+        Analytics <small>/ 21</small></a
+      ><span class="demo">DEMO · 演示数据</span>
+    </header>
+    <main class="shell">
+      <section class="lead">
+        <p class="eyebrow">广告投放驾驶舱</p>
+        <h1><span>每一个广告计划</span><span>都该算得清回报。</span></h1>
+      </section>
+      <section class="plans" aria-labelledby="plans-label">
+        <div class="sectionhead">
+          <h2 id="plans-label">投放计划</h2>
+          <small>05 个计划</small>
+        </div>
+        <div id="accordion"></div>
+        <button id="alert" type="button">
+          <i>!</i><span><b>消耗异常</b>　宿舍场景 · 达人 02 消耗突增 3.2×</span
+          ><strong aria-hidden="true">↗</strong>
+        </button>
+      </section>
+      <section class="analysis" aria-label="选中计划的回报与预算">
+        <figure id="chart" aria-labelledby="chartName roi caption">
+          <div id="city" aria-hidden="true"></div>
+          <div class="film"></div>
+          <div class="grid" aria-hidden="true"></div>
+          <figcaption>
+            <small>投放回报 / ROI</small><b id="chartName"></b>
+          </figcaption>
+          <div class="ghost"></div>
+          <div class="bar"></div>
+          <div class="cap"></div>
+          <div class="reading">
+            <small id="caption"></small><strong id="roi"></strong>
+          </div>
+          <div class="axis"><span>上周</span><span>本周预估</span></div>
+        </figure>
+        <section class="budget" aria-labelledby="budgetTitle">
+          <div class="budgethead">
+            <div>
+              <h2 id="budgetTitle">日预算</h2>
+              <output for="budgetRange" id="amount"></output>
+            </div>
+            <button id="apply" type="button">
+              应用预算 <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+          <input
+            id="budgetRange"
+            type="range"
+            min="100"
+            max="12000"
+            step="100"
+            aria-label="调整日预算"
+            aria-describedby="balance"
+          />
+          <div class="bounds">
+            <span>¥100</span><span id="balance"></span><span>¥12,000</span>
+          </div>
+          <dl>
+            <div>
+              <dt>预估消耗</dt>
+              <dd id="cost"></dd>
+            </div>
+            <div>
+              <dt>预估 GMV</dt>
+              <dd id="gmv"></dd>
+            </div>
+            <div>
+              <dt>预估 ROI</dt>
+              <dd id="forecast"></dd>
+            </div>
+          </dl>
+          <p id="hint" role="status"></p>
+        </section>
+      </section>
+    </main>
+    <footer class="shell">
+      <a href="../../index.html">← 返回模板合集</a
+      ><span>全部数据均为本地模拟</span><button id="reset">重置演示 ↺</button>
+    </footer>
+    <dialog aria-labelledby="confirmTitle">
+      <h2 id="confirmTitle">确认应用日预算？</h2>
+      <p id="summary"></p>
+      <div>
+        <button id="cancel">返回调整</button
+        ><button id="confirm">确认应用</button>
+      </div>
+    </dialog>
+    <div id="toast" role="status"></div>
+    <script src="js/mock-data.js"></script>
+    <script src="js/scene.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

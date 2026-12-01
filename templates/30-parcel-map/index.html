@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>30 · 物流追踪地图</title>
+    <link rel="stylesheet" href="css/kit.css" />
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <strong>30 / 物流追踪地图</strong><small>DEMO · 演示数据</small
+        ><button id="reset">重置演示</button>
+      </header>
+      <main>
+        <div class="parcel">
+          <section class="pitch">
+            <small>PARCEL / MAP</small>
+            <h1>BEYOND<br /><em>DELAYS</em><br />AND LIMITS</h1>
+            <button id="export" class="primary">导出延误清单　↗</button>
+          </section>
+          <section class="map panel">
+            <div class="row">
+              <h2>全国干线</h2>
+              <button class="pill" id="compare">快递公司对比</button>
+            </div>
+            <svg
+              id="map"
+              viewBox="0 0 1000 800"
+              aria-label="全国包裹干线示意图"
+            ></svg>
+            <div class="row">
+              <b>18.4K <small>在途件</small></b
+              ><b>96% <small>准时率</small></b>
+            </div>
+          </section>
+          <section class="routes">
+            <h2>线路调度</h2>
+            <div id="routes"></div>
+          </section>
+        </div>
+      </main>
+      <p class="notice" id="notice" role="status"></p>
+      <footer>
+        <span>全部数据均为本地模拟</span
+        ><a href="../../index.html">← 返回模板合集</a>
+      </footer>
+    </div>
+    <dialog id="dialog">
+      <button id="close">关闭 ×</button>
+      <div id="dialogBody"></div>
+    </dialog>
+    <script src="js/mock-data.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

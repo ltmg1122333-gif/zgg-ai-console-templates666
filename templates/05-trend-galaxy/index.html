@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>05 · 趋势热词星图</title><link rel="stylesheet" href="css/kit.css"><link rel="stylesheet" href="css/app.css"></head>
+<body><header><div class="brand"><i aria-hidden="true">✧</i><span>trend<span class="light">·galaxy</span></span></div><div class="headmeta">05 / 趋势热词星图</div><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜索热词" aria-label="搜索热词"></label><button id="pool">选词池 <b>0</b></button></header>
+<main><div class="intro"><div><small>家居类　 /　近 7 天</small><h1>趋势热词星图</h1></div><div class="status"><span>DEMO · 演示数据</span><small>更新于 09:00</small></div></div>
+<div class="layout"><section class="atlas" aria-label="热词关系图"><div class="maphead"><strong>搜索关联</strong><span id="summary"></span></div><div class="ghost" aria-hidden="true">TREND · 热词</div>
+<svg class="nebula" viewBox="0 0 800 500" preserveAspectRatio="none" aria-hidden="true"><filter id="cloud"><feTurbulence type="fractalNoise" baseFrequency=".0055 .008" numOctaves="4" seed="24"/><feColorMatrix type="matrix" values=".8 0 0 0 -.15  .1 .1 0 0 0  0 0 1 0 .18  0 0 0 1 0"/></filter><rect width="100%" height="100%" filter="url(#cloud)"/></svg>
+<canvas id="sky" tabindex="0" aria-label="热词星图。用方向键浏览节点，回车展开关联，双击空白回到全图。"></canvas>
+<div class="noresults" hidden><b>没有匹配的热词</b><button id="clear">清除搜索</button></div>
+<div class="legend"><span>● 上升</span><span>▼ 下降</span><span>○ 平稳</span></div><button id="overview" aria-label="回到全图">⊙ 全图</button></section>
+<aside><div class="sidehead"><strong>热词档案</strong><small id="position"></small></div><div class="deck" id="deck"></div><div class="pager"><button id="prev" aria-label="上一个热词">←</button><i aria-hidden="true">●　·　·</i><button id="next" aria-label="下一个热词">→</button></div><button id="save">＋ 加入选词池</button><div id="feedback" role="status"></div></aside></div>
+<section class="timer"><div><small>热度窗口</small><strong>剩余时间</strong></div><div id="clock"></div></section></main>
+<footer><a href="../../index.html">← 返回模板合集</a><span>全部数据均为本地模拟</span><button id="reset">重置演示</button></footer>
+<dialog id="poolDialog"><div class="sidehead"><h2>选词池</h2><button id="close" aria-label="关闭">×</button></div><div id="saved"></div></dialog>
+<script src="js/mock-data.js"></script><script src="js/map.js"></script><script src="js/app.js"></script></body></html>

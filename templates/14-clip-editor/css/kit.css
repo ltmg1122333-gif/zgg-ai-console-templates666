@@ -1,0 +1,238 @@
+/* ==========================================================================
+   AI Console Kit · kit.css
+   这是整套合集共用的设计层：色彩/字体令牌、角标面板、状态灯、按钮、
+   长文排版。每套模板各自带一份同样的 kit.css，保证模板可独立运行；
+   改风格时只改这里的令牌即可。License: MIT
+   ========================================================================== */
+
+@property --bracket-c {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #6c7079;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* 底色与面板 */
+  --bg: #050506;
+  --bg-2: #08090b;
+  --panel: #0a0b0d;
+  --panel-2: #0e1013;
+  --edge: #24272c;
+  --edge-strong: #383c43;
+  --rule: #17191d;
+  --bracket: #6c7079;
+
+  /* 文本 */
+  --ink: #eceef0;
+  --ink-2: #c9ccd1;
+  --text: #dcdfe3;          /* 长正文：比纯白低一档，深色底更耐读 */
+  --muted: #7f848c;
+  --dim: #4d525a;
+
+  /* 信号色：只在局部使用 */
+  --signal: #7ae7ff;        /* 运行中 / 焦点 */
+  --ok: #2fe39a;            /* 成功 */
+  --err: #ff4f4f;           /* 失败 */
+  --warn: #ffb648;          /* 演示 / 提示 */
+
+  --sans: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+          "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Mono", Menlo, Consolas,
+          "Liberation Mono", "Noto Sans Mono CJK SC", monospace;
+
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-io: cubic-bezier(.65, 0, .35, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+button, input, textarea { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+.mono { font-family: var(--mono); letter-spacing: 0; }
+.tnum { font-variant-numeric: tabular-nums; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+:focus-visible { outline: 1px solid var(--signal); outline-offset: 2px; }
+
+/* ---------- 面板 + 四角 L 形角标 ---------- */
+.k-panel {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--edge);
+}
+
+.k-frame { --bracket-c: var(--bracket); --bl: 14px; transition: --bracket-c .25s ease; }
+.k-frame::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    linear-gradient(var(--bracket-c), var(--bracket-c)) top left / var(--bl) 1px no-repeat,
+    linear-gradient(var(--bracket-c), var(--bracket-c)) top left / 1px var(--bl) no-repeat,
+    linear-gradient(var(--bracket-c), var(--bracket-c)) top right / var(--bl) 1px no-repeat,
+    linear-gradient(var(--bracket-c), var(--bracket-c)) top right / 1px var(--bl) no-repeat,
+    linear-gradient(var(--bracket-c), var(--bracket-c)) bottom left / var(--bl) 1px no-repeat,
+    linear-gradient(var(--bracket-c), var(--bracket-c)) bottom left / 1px var(--bl) no-repeat,
+    linear-gradient(var(--bracket-c), var(--bracket-c)) bottom right / var(--bl) 1px no-repeat,
+    linear-gradient(var(--bracket-c), var(--bracket-c)) bottom right / 1px var(--bl) no-repeat;
+}
+.k-frame.is-hot { --bracket-c: var(--signal); }
+.k-frame.is-ok  { --bracket-c: var(--ok); }
+.k-frame.is-err { --bracket-c: var(--err); }
+
+/* ---------- 状态灯 ---------- */
+.k-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid var(--edge);
+  font: 500 10.5px/1 var(--mono);
+  letter-spacing: .06em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.k-status i {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--dim);
+  flex: none;
+}
+.k-status[data-state="connecting"],
+.k-status[data-state="streaming"] { color: var(--signal); border-color: rgb(122 231 255 / 28%); }
+.k-status[data-state="connecting"] i,
+.k-status[data-state="streaming"] i {
+  background: var(--signal);
+  box-shadow: 0 0 8px 1px rgb(122 231 255 / 55%);
+  animation: k-pulse 1.1s ease-in-out infinite;
+}
+.k-status[data-state="done"] { color: var(--ok); border-color: rgb(47 227 154 / 28%); }
+.k-status[data-state="done"] i { background: var(--ok); box-shadow: 0 0 8px 1px rgb(47 227 154 / 45%); }
+.k-status[data-state="error"] { color: var(--err); border-color: rgb(255 79 79 / 35%); }
+.k-status[data-state="error"] i { background: var(--err); box-shadow: 0 0 8px 1px rgb(255 79 79 / 55%); }
+
+@keyframes k-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes k-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: .1; } }
+
+/* ---------- 按钮 ---------- */
+.k-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--edge-strong);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink-2);
+  font: 500 12px/1 var(--mono);
+  letter-spacing: .02em;
+  cursor: pointer;
+  transition: color .15s, border-color .15s, background .15s;
+  white-space: nowrap;
+}
+.k-btn:hover { color: #fff; border-color: #5a5f68; }
+.k-btn:disabled { opacity: .45; cursor: not-allowed; }
+.k-btn--primary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #050506;
+  font-weight: 600;
+}
+.k-btn--primary:hover { background: #fff; color: #000; }
+.k-btn--danger { color: var(--err); border-color: rgb(255 79 79 / 45%); }
+.k-btn--danger:hover { color: #fff; background: rgb(255 79 79 / 14%); border-color: var(--err); }
+.k-btn kbd {
+  font: inherit;
+  font-size: 10.5px;
+  opacity: .55;
+}
+
+/* ---------- 长文排版（md-lite 输出） ---------- */
+.k-md {
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.78;
+  letter-spacing: .01em;
+  max-width: 68ch;
+  overflow-wrap: anywhere;
+}
+.k-md > :first-child { margin-top: 0; }
+.k-md p { margin: 0 0 .9em; }
+.k-md strong { color: #fff; font-weight: 600; }
+.k-md h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 1.5em 0 .55em;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+.k-md h3::before {
+  content: "";
+  width: 10px; height: 1px;
+  background: var(--signal);
+  flex: none;
+}
+.k-md ul, .k-md ol { margin: 0 0 1em; padding: 0; list-style: none; }
+.k-md li { position: relative; padding-left: 1.6em; margin: .3em 0; }
+.k-md ul > li::before {
+  content: "—";
+  position: absolute; left: 0;
+  color: var(--dim);
+  font-family: var(--mono);
+}
+.k-md ol { counter-reset: k-ol; }
+.k-md ol > li { counter-increment: k-ol; }
+.k-md ol > li::before {
+  content: counter(k-ol, decimal-leading-zero);
+  position: absolute; left: 0; top: .2em;
+  color: var(--muted);
+  font: 500 11px/1.6 var(--mono);
+}
+.k-md blockquote {
+  margin: 0 0 1em;
+  padding: .55em 0 .55em 1em;
+  border-left: 1px solid var(--signal);
+  background: linear-gradient(90deg, rgb(122 231 255 / 6%), transparent 70%);
+  color: var(--ink);
+}
+.k-md code {
+  padding: .1em .35em;
+  border: 1px solid var(--edge);
+  background: var(--panel-2);
+  font: .88em var(--mono);
+}
+.k-caret {
+  display: inline-block;
+  width: .55em; height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -.16em;
+  background: var(--ok);
+  box-shadow: 0 0 7px 1px rgb(47 227 154 / 45%);
+  animation: k-blink 1s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}

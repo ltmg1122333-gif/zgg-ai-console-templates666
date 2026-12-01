@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>08 · 多平台上架流水线</title>
+    <link rel="stylesheet" href="css/kit.css" />
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body>
+    <header>
+      <strong><i></i>listing<span>·</span>flow</strong
+      ><small>08 / MULTI-PLATFORM PIPELINE</small>
+      <div>
+        <small>DEMO · 演示数据</small
+        ><label
+          >SKU
+          <select id="sku" aria-label="选择商品"></select
+        ></label>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <small>ONE EDIT → FOUR STOREFRONTS</small>
+          <h1>一次编辑，<br /><em>四个平台同时上架。</em></h1>
+        </div>
+        <aside>
+          <div class="stats">
+            <span>预计节省 <b>3h 20m</b></span
+            ><span>字段 <b id="fields"></b></span
+            ><span>平台 <b id="count"></b></span>
+          </div>
+          <div>
+            <button id="pause" hidden>暂停</button>
+            <button id="run">▶　运行流水线</button>
+          </div>
+        </aside>
+      </section>
+      <section id="stage" aria-label="商品处理流程">
+        <small class="stageTag">商品处理流程 <b>/ 05</b></small>
+        <svg id="rails" aria-hidden="true">
+          <defs>
+            <linearGradient
+              id="aurora"
+              gradientUnits="userSpaceOnUse"
+              x1="0%"
+              x2="100%"
+              y1="0%"
+              y2="35%"
+            >
+              <stop stop-color="#7c5cff" />
+              <stop offset=".55" stop-color="#2ec5ff" />
+              <stop offset="1" stop-color="#3cffb4" />
+            </linearGradient>
+          </defs>
+          <g id="tracks"></g>
+          <g id="particles"></g>
+        </svg>
+        <div id="stations"></div>
+        <div id="split" aria-hidden="true"></div>
+        <div id="ports"></div>
+        <div id="cargo"></div>
+      </section>
+      <details open>
+        <summary>
+          字段检查台 <small>FIELD INSPECTOR</small><span>⌄</span>
+        </summary>
+        <div class="scroll"><table id="matrix"></table></div>
+      </details>
+      <footer>
+        <a href="../../index.html">← 返回模板合集</a
+        ><span>全部数据均为本地模拟</span><button id="reset">重置演示 ↺</button>
+      </footer>
+    </main>
+    <dialog>
+      <button id="close" aria-label="关闭">×</button>
+      <div id="pop"></div>
+    </dialog>
+    <output id="toast" aria-live="polite"></output>
+    <script src="js/mock-data.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

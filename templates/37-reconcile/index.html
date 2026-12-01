@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>37 · 财务对账台</title>
+    <link rel="stylesheet" href="css/kit.css" />
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <strong>37 / 财务对账台</strong><small>DEMO · 演示数据</small
+        ><button id="reset">重置演示</button>
+      </header>
+      <main>
+        <div class="bento">
+          <section id="toast" class="panel">
+            <button id="hide">×</button><small>结算通知</small>
+            <h2>抖店 11 月结算单已到</h2>
+            <button id="view">查看差异 ↗</button>
+          </section>
+          <section class="panel integrations">
+            <h2>已接入渠道</h2>
+            <div id="platforms" class="btns"></div>
+          </section>
+          <section class="panel recon">
+            <small>自动匹配 / 本期结算</small>
+            <h1 id="title"></h1>
+            <div id="mobileTabs" class="btns"></div>
+            <div class="windows" id="windows"></div>
+            <div id="detail"></div>
+            <button id="replay" class="pill">▶ 重播演示</button>
+          </section>
+          <section class="panel insight">
+            <h2>各平台差异金额</h2>
+            <div id="bars"></div>
+          </section>
+          <section class="panel search">
+            <h2>流水检索</h2>
+            <input
+              id="query"
+              placeholder="订单号、金额或流水号"
+              aria-label="搜索流水"
+            /><kbd>⌘ K</kbd>
+            <div id="results"></div>
+          </section>
+        </div>
+      </main>
+      <p class="notice" id="notice" role="status"></p>
+      <footer>
+        <span>全部数据均为本地模拟</span
+        ><a href="../../index.html">← 返回模板合集</a>
+      </footer>
+    </div>
+    <dialog id="dialog">
+      <button id="close">关闭 ×</button>
+      <div id="dialogBody"></div>
+    </dialog>
+    <script src="js/mock-data.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>31 · 仓储库位视图</title>
+    <link rel="stylesheet" href="css/kit.css" />
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <strong>31 / 仓储库位视图</strong><small>DEMO · 演示数据</small
+        ><button id="reset">重置演示</button>
+      </header>
+      <main>
+        <div class="row">
+          <div>
+            <small>WAREHOUSE / 01</small>
+            <h1>杭州一号仓</h1>
+          </div>
+          <svg id="mini" viewBox="0 0 160 90"></svg>
+        </div>
+        <nav id="zones" class="btns"></nav>
+        <div class="warehouse grid">
+          <section class="panel floor">
+            <div class="row">
+              <h2>货架平面</h2>
+              <small>消防通道已保留</small>
+            </div>
+            <div class="scroll">
+              <svg id="floor" viewBox="0 0 1000 640"></svg>
+            </div>
+            <div class="row">
+              <span id="summary"></span
+              ><button id="zoom" class="pill">放大平面</button>
+            </div>
+          </section>
+          <aside class="list">
+            <section class="panel">
+              <small>当前库位</small>
+              <h2 id="bin"></h2>
+              <p id="sku"></p>
+              <b id="qty"></b>
+            </section>
+            <section class="panel">
+              <h2>补货模拟</h2>
+              <div class="row">
+                <label for="amount">补货量</label><b id="add"></b>
+              </div>
+              <input type="range" id="amount" min="0" max="1200" step="20" />
+              <p id="forecast"></p>
+              <button id="order" class="primary">生成补货单</button
+              ><button id="path" class="pill">查看路径</button>
+            </section>
+            <section class="panel">
+              <h2>同 SKU 库位</h2>
+              <div id="similar"></div>
+            </section>
+          </aside>
+        </div>
+      </main>
+      <p class="notice" id="notice" role="status"></p>
+      <footer>
+        <span>全部数据均为本地模拟</span
+        ><a href="../../index.html">← 返回模板合集</a>
+      </footer>
+    </div>
+    <dialog id="dialog">
+      <button id="close">关闭 ×</button>
+      <div id="dialogBody"></div>
+    </dialog>
+    <script src="js/mock-data.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

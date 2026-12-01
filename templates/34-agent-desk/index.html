@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>34 · AI 客服工作台</title>
+    <link rel="stylesheet" href="css/kit.css" />
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <strong>34 / AI 客服工作台</strong><small>DEMO · 演示数据</small
+        ><button id="reset">重置演示</button>
+      </header>
+      <main>
+        <div class="screens grid">
+          <section class="panel" id="queue">
+            <small>会话队列</small>
+            <h1>今日 48 个会话</h1>
+            <span class="tag">平均响应 38s</span>
+            <div id="queueList"></div>
+          </section>
+          <section class="panel" id="chat">
+            <div class="row">
+              <h2 id="who">客户对话</h2>
+              <button id="call" class="pill">视频通话</button>
+            </div>
+            <div id="messages"></div>
+            <div id="draft"></div>
+            <form id="send">
+              <input
+                id="text"
+                aria-label="消息"
+                placeholder="输入回复…"
+              /><button class="primary">发送</button>
+            </form>
+          </section>
+          <section class="panel" id="client">
+            <div class="portrait" aria-hidden="true"></div>
+            <h2 id="profile">客户档案</h2>
+            <div id="order"></div>
+            <div id="actions"></div>
+          </section>
+        </div>
+        <nav id="tabs" class="btns"></nav>
+      </main>
+      <p class="notice" id="notice" role="status"></p>
+      <footer>
+        <span>全部数据均为本地模拟</span
+        ><a href="../../index.html">← 返回模板合集</a>
+      </footer>
+    </div>
+    <dialog id="dialog">
+      <button id="close">关闭 ×</button>
+      <div id="dialogBody"></div>
+    </dialog>
+    <script src="js/mock-data.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

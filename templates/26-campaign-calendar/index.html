@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>26 · 活动日历编排台</title>
+    <link rel="stylesheet" href="css/kit.css" />
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <span class="brand">26 / 活动日历编排台</span
+        ><span class="demo">DEMO · 演示数据</span
+        ><button id="reset">重置演示</button>
+      </header>
+      <main>
+        <div class="row top">
+          <h1>早上好，Kasven</h1>
+          <button id="burger">导航 ☰</button>
+          <nav id="nav"></nav>
+        </div>
+        <section class="phase card">
+          <div class="row">
+            <h2>活动阶段</h2>
+            <small>6 场会议 · 8 个任务 · 4 个阶段</small>
+          </div>
+          <div id="splits"></div>
+        </section>
+        <div class="grid">
+          <section class="card poster">
+            <span>十二月 / 夜读系列</span><strong>双 12<br />夜读</strong
+            ><small>冬季阅读计划</small>
+          </section>
+          <section class="card">
+            <h2>投入节奏</h2>
+            <div class="rhythm" id="rhythm"></div>
+            <small>周五投入最高 · 5h23m</small>
+          </section>
+          <section class="card focus">
+            <h2>距爆发</h2>
+            <svg viewBox="0 0 180 180" id="ring"></svg>
+            <div>
+              <button id="play" aria-label="开始或暂停">▶</button
+              ><button id="rewind" aria-label="重置计时">↺</button>
+            </div>
+          </section>
+          <section class="card tasks">
+            <div class="row">
+              <h2>待办</h2>
+              <b id="done"></b>
+            </div>
+            <div id="tasks"></div>
+          </section>
+          <section class="card" id="accordion"></section>
+          <section class="card schedule">
+            <div class="row">
+              <h2>周日程</h2>
+              <div>
+                <button id="prev" aria-label="上周">←</button><b id="week"></b
+                ><button id="next" aria-label="下周">→</button>
+              </div>
+            </div>
+            <div class="days" id="days"></div>
+          </section>
+        </div>
+      </main>
+      <footer>
+        <span>全部数据均为本地模拟</span
+        ><a href="../../index.html">← 返回模板合集</a>
+      </footer>
+    </div>
+    <dialog id="dialog">
+      <button id="close" class="close" aria-label="关闭">关闭 ×</button>
+      <div id="dialogBody"></div>
+    </dialog>
+    <script src="js/mock-data.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

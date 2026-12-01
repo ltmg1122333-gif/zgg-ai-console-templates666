@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>39 · 多店铺总控台</title>
+    <link rel="stylesheet" href="css/kit.css" />
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <strong>39 / 多店铺总控台</strong><small>DEMO · 演示数据</small
+        ><button id="reset">重置演示</button>
+      </header>
+      <main>
+        <nav id="filters" class="btns"></nav>
+        <div class="fleetHero">
+          <div>
+            <small>多店联合运营</small>
+            <h1>ONE TEAM<br />EIGHT STORES</h1>
+            <div id="heroArt"></div>
+          </div>
+          <div>
+            <b class="big">8</b>
+            <p id="gmv"></p>
+            <span>运营组　K · M · A · J · L</span>
+          </div>
+        </div>
+        <div id="stores"></div>
+        <div id="cart">
+          <b id="selected"></b>
+          <div class="btns" id="ops"></div>
+        </div>
+      </main>
+      <p class="notice" id="notice" role="status"></p>
+      <footer>
+        <span>全部数据均为本地模拟</span
+        ><a href="../../index.html">← 返回模板合集</a>
+      </footer>
+    </div>
+    <dialog id="dialog">
+      <button id="close">关闭 ×</button>
+      <div id="dialogBody"></div>
+    </dialog>
+    <script src="js/mock-data.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

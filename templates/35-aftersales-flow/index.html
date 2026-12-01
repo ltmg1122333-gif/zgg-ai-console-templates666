@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>35 · 售后工单流转台</title>
+    <link rel="stylesheet" href="css/kit.css" />
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <strong>35 / 售后工单流转台</strong><small>DEMO · 演示数据</small
+        ><button id="reset">重置演示</button>
+      </header>
+      <main>
+        <nav id="tabs"></nav>
+        <section class="stage">
+          <div class="row">
+            <b id="date" class="big"></b><span id="ref"></span>
+          </div>
+          <p id="buyer"></p>
+          <div id="stack"></div>
+          <div id="decisions" class="row">
+            <button id="approve">↓ 通过</button
+            ><button id="flip">查看凭证</button
+            ><button id="reject">↑ 驳回</button>
+          </div>
+        </section>
+        <div class="row info">
+          <span id="processed"></span><span id="advice"></span>
+        </div>
+      </main>
+      <p class="notice" id="notice" role="status"></p>
+      <footer>
+        <span>全部数据均为本地模拟</span
+        ><a href="../../index.html">← 返回模板合集</a>
+      </footer>
+    </div>
+    <dialog id="dialog">
+      <button id="close">关闭 ×</button>
+      <div id="dialogBody"></div>
+    </dialog>
+    <script src="js/mock-data.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

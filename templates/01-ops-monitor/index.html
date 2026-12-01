@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>01 · 店铺经营实时监控大屏 · 星云版</title>
+    <link rel="stylesheet" href="css/kit.css" />
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body>
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="shell">
+      <header>
+        <h1>
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <path
+              d="M1 17A16 16 0 0 1 17 1v16zm18 2h16a16 16 0 0 1-16 16zM1 19h16v16H1z"
+              fill="currentColor"
+            /></svg
+          >Apogee·Ops
+        </h1>
+        <button id="menu" aria-expanded="false" aria-label="打开导航">
+          ☰
+        </button>
+        <nav aria-label="主导航">
+          <button data-nav="overview">总览</button
+          ><button data-nav="stores">店铺⌄</button
+          ><button data-nav="channels">渠道</button
+          ><button data-nav="alerts">告警</button>
+        </nav>
+        <div class="livepill">
+          <i class="live"></i><b id="live">LIVE</b
+          ><strong id="p1" hidden>1 P1</strong><time></time
+          ><button id="full">全屏</button>
+        </div>
+        <div id="popover" hidden></div>
+      </header>
+      <main>
+        <section class="hero">
+          <div class="lead">
+            <p id="scope">今日 GMV · 实时</p>
+            <div class="big" id="gmv"></div>
+            <div class="comparison">
+              <b id="change">+12.4%</b><span id="compare"></span>
+            </div>
+            <div id="kpis"></div>
+          </div>
+          <article class="card revenue">
+            <h2>分时成交 <small>今日 · 按小时</small></h2>
+            <div id="subtotal" class="amount"></div>
+            <div class="subtrend"><b>+12.4%</b> 较昨日同期</div>
+            <div id="bars" role="img" aria-label="24 小时成交额与预测"></div>
+            <div class="axis">
+              <span>00:00</span><span>06:00</span><span>12:00</span
+              ><span>18:00</span><span>24:00</span>
+            </div>
+          </article>
+        </section>
+        <section class="lower">
+          <article class="card">
+            <h2>全国订单热力 <small>城市 TOP 3</small></h2>
+            <div class="maprow">
+              <canvas id="map" aria-label="全国订单热度示意图"></canvas>
+              <div id="cities"></div>
+            </div>
+          </article>
+          <article class="card">
+            <h2>店铺健康 <small id="health"></small></h2>
+            <div id="stores"></div>
+          </article>
+          <article class="card incidents">
+            <h2>告警 <small id="alarmCount"></small></h2>
+            <div id="alerts" aria-live="polite"></div>
+          </article>
+        </section>
+      </main>
+      <footer>
+        <div class="feed">
+          <b>实时订单</b>
+          <div class="clip"><div id="tape"></div></div>
+        </div>
+        <div class="fine">
+          <a href="../../index.html">← 返回模板合集</a
+          ><span>01 / DEMO · 全部数据均为本地模拟</span
+          ><button id="reset">重置演示 ↺</button>
+        </div>
+      </footer>
+    </div>
+    <div id="toast" role="status" hidden></div>
+    <script src="js/mock-data.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/sky.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

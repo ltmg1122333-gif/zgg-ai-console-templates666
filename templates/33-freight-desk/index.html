@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>33 · 跨境头程与清关台</title>
+    <link rel="stylesheet" href="css/kit.css" />
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <strong>33 / 跨境头程与清关台</strong><small>DEMO · 演示数据</small
+        ><button id="reset">重置演示</button>
+      </header>
+      <main>
+        <section class="freightHero">
+          <small>CROSS BORDER / 头程运输</small>
+          <h1>SHIP<br /><em>ACROSS</em><br />BORDERS</h1>
+          <p>从起运地到目的仓，比较运价与预计时效。</p>
+          <a class="primary" href="#form">开始询价　↘</a>
+        </section>
+        <section class="routecard">
+          <div class="row">
+            <h2 id="route"></h2>
+            <span id="mode"></span>
+          </div>
+          <svg id="ocean" viewBox="0 0 600 180"></svg
+          ><b class="big" id="rate"></b>
+        </section>
+        <div class="btns" id="modes"></div>
+        <section id="form" class="panel">
+          <h2>货量与清关资料</h2>
+          <div class="fields" id="fields"></div>
+          <div class="btns">
+            <button id="battery" class="pill">带电货</button
+            ><button id="magnet" class="pill">带磁货</button>
+          </div>
+          <p id="weight"></p>
+        </section>
+        <h2>渠道报价</h2>
+        <div id="quotes"></div>
+        <section class="panel">
+          <div id="docs" class="btns"></div>
+          <div class="row">
+            <b id="summary"></b
+            ><button id="book" class="primary">提交订舱 ↗</button>
+          </div>
+        </section>
+      </main>
+      <p class="notice" id="notice" role="status"></p>
+      <footer>
+        <span>全部数据均为本地模拟</span
+        ><a href="../../index.html">← 返回模板合集</a>
+      </footer>
+    </div>
+    <dialog id="dialog">
+      <button id="close">关闭 ×</button>
+      <div id="dialogBody"></div>
+    </dialog>
+    <script src="js/mock-data.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>25 · 大促作战室</title>
+    <link rel="stylesheet" href="css/kit.css" />
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <span class="brand">25 / 大促作战室</span
+        ><span class="demo">DEMO · 演示数据</span
+        ><button id="reset">重置演示</button>
+      </header>
+      <main>
+        <section class="race">
+          <div class="row">
+            <div>
+              <small>DOUBLE·11 / 实时赛况</small>
+              <h1>双十一冲刺</h1>
+            </div>
+            <div class="clock"><small>距离收官</small><b id="clock"></b></div>
+            <button id="menu" aria-label="作战菜单">☰</button>
+          </div>
+          <p>累计成交额 · GMV</p>
+          <div id="gmv"></div>
+          <span id="badge" hidden>✦ 3 亿达成</span>
+          <div class="goal"><i id="bar"></i></div>
+          <div class="row"><span>目标 ¥350,000,000</span><b id="pct"></b></div>
+        </section>
+        <div class="board">
+          <section class="card" id="reports">
+            <h2>整点战报</h2>
+            <div id="hours"></div>
+          </section>
+          <section class="card heroes">
+            <h2>重点单品冲刺</h2>
+            <div id="heroes"></div>
+          </section>
+          <section class="card" id="alertsPanel">
+            <h2>告警流</h2>
+            <div id="alerts"></div>
+          </section>
+        </div>
+      </main>
+      <footer>
+        <span>全部数据均为本地模拟</span
+        ><a href="../../index.html">← 返回模板合集</a>
+      </footer>
+    </div>
+    <dialog id="dialog">
+      <button id="close" class="close" aria-label="关闭">关闭 ×</button>
+      <div id="dialogBody"></div>
+    </dialog>
+    <script src="js/mock-data.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

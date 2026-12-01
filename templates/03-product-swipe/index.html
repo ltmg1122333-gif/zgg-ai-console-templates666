@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#EEEEEE">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%228%22 fill=%22%23000%22/%3E%3C/svg%3E">
+  <title>03 · 选品快筛台 — AI Console Templates</title>
+  <!-- Outfit（SIL OFL 1.1）。离线使用可自托管，见 README -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/kit.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- 顶栏（桌面） -->
+    <header class="top">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"><svg viewBox="0 0 26 24"><path d="M3 20 L10 4 L13 11 L16 4 L23 20" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div>
+          <b>选品快筛</b>
+          <span class="crumb">03 · PRODUCT SWIPE</span>
+        </div>
+      </div>
+      <div class="top-right">
+        <span class="demo">DEMO · 演示数据</span>
+        <span class="today"><span>今日</span><b class="tnum" id="todayNum">30</b><i>/</i><span class="tnum" id="todayGoal">120</span></span>
+        <button type="button" class="rbtn bell" aria-label="通知"><span class="dot" aria-hidden="true"></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9.5a6.5 6.5 0 1 0-13 0c0 1.1-.1 2.1-.7 3-.5.7-1.1 1.4-1.3 2.3-.2 1.4.8 2.4 1.9 2.8 4.5 1.9 10.7 1.9 15.2 0 1.1-.4 2.1-1.4 1.9-2.8-.2-.9-.8-1.6-1.3-2.3-.6-.9-.7-1.9-.7-3"/><path d="M8.5 19.5a3.5 3.5 0 0 0 6 0"/></svg>
+        </button>
+        <span class="avatar" aria-label="运营 · Kasven">K</span>
+      </div>
+    </header>
+
+    <!-- 移动端标题（照参考稿：右上圆钮 + 大标题） -->
+    <header class="m-head">
+      <div class="m-actions">
+        <span class="demo">DEMO</span>
+        <button type="button" class="rbtn bell" aria-label="通知"><span class="dot" aria-hidden="true"></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9.5a6.5 6.5 0 1 0-13 0c0 1.1-.1 2.1-.7 3-.5.7-1.1 1.4-1.3 2.3-.2 1.4.8 2.4 1.9 2.8 4.5 1.9 10.7 1.9 15.2 0 1.1-.4 2.1-1.4 1.9-2.8-.2-.9-.8-1.6-1.3-2.3-.6-.9-.7-1.9-.7-3"/><path d="M8.5 19.5a3.5 3.5 0 0 0 6 0"/></svg>
+        </button>
+        <span class="mark" aria-hidden="true"><svg viewBox="0 0 26 24"><path d="M3 20 L10 4 L13 11 L16 4 L23 20" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
+      <h1>选品</h1>
+      <p class="m-sub" id="mSub">1688 夏季家居 · 第 3 批</p>
+    </header>
+
+    <main class="main">
+      <!-- 左栏：批次 / 筛选 / 统计 -->
+      <aside class="side left" aria-label="筛选与统计">
+        <section class="block batch fu">
+          <span class="eyebrow">当前批次</span>
+          <h2 id="batchName">1688 夏季家居 · 第 3 批</h2>
+          <div class="seg-bar" id="segBar" aria-hidden="true"></div>
+          <p class="batch-meta"><span>已筛 <b class="tnum" id="doneNum">0</b> / <span id="totalNum">12</span></span><span id="leftNum">剩 12 件</span></p>
+        </section>
+
+        <section class="block fu">
+          <span class="eyebrow">类目</span>
+          <div class="pills" id="catPills" role="radiogroup" aria-label="类目"></div>
+          <span class="eyebrow">价格带</span>
+          <div class="pills" id="pricePills" role="radiogroup" aria-label="价格带"></div>
+          <button type="button" class="switch" id="highSwitch" role="switch" aria-checked="false">
+            <span>只看毛利 ≥ 30%</span><i aria-hidden="true"></i>
+          </button>
+        </section>
+
+        <section class="block fu">
+          <span class="eyebrow">本轮统计</span>
+          <div class="stats">
+            <div class="stat in"><i></i><b class="tnum" id="stIn">0</b><span>进池</span></div>
+            <div class="stat out"><i></i><b class="tnum" id="stOut">0</b><span>淘汰</span></div>
+            <div class="stat later"><i></i><b class="tnum" id="stLater">0</b><span>稍后</span></div>
+          </div>
+        </section>
+
+        <footer class="side-foot fu">
+          <button type="button" class="link-btn" id="resetBtn">重置演示</button>
+          <a href="../../index.html" class="link-btn">返回模板合集</a>
+        </footer>
+      </aside>
+
+      <!-- 中央舞台 -->
+      <section class="stage" aria-label="候选商品卡堆">
+        <div class="m-filters" id="mFilters" role="radiogroup" aria-label="类目"></div>
+
+        <div class="deck-wrap">
+          <div class="deck" id="deck" aria-roledescription="卡堆"></div>
+          <div class="empty" id="empty" hidden>
+            <div class="empty-art" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <svg viewBox="0 0 48 48"><path d="M14 25l7 7 14-15" fill="none" stroke="#000" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3 id="emptyTitle">这一批已筛完</h3>
+            <p id="emptySub">进池 0 · 淘汰 0 · 稍后 0</p>
+            <button type="button" class="pill-btn" id="moreBtn">再来一批</button>
+          </div>
+        </div>
+
+        <div class="actions" id="actions">
+          <button type="button" class="act no" id="btnNo" aria-label="淘汰（←）">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+          <button type="button" class="act later" id="btnLater" aria-label="稍后再看（↑）">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+          </button>
+          <button type="button" class="act yes" id="btnYes" aria-label="进候选池（→）">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3s-8.3-4.8-8.3-10.6A4.7 4.7 0 0 1 12 7a4.7 4.7 0 0 1 8.3 2.7c0 5.8-8.3 10.6-8.3 10.6z"/></svg>
+          </button>
+        </div>
+        <p class="keys" aria-hidden="true"><kbd>←</kbd> 淘汰 <kbd>↑</kbd> 稍后 <kbd>→</kbd> 进池 <kbd>Z</kbd> 撤销</p>
+      </section>
+
+      <!-- 右栏：候选池（窄屏变成底部抽屉） -->
+      <aside class="side right" id="poolPanel" aria-label="候选池">
+        <div class="drawer-grip" aria-hidden="true"></div>
+        <div class="pool-head fu">
+          <h2>候选池 <span class="badge tnum" id="poolCount">0</span></h2>
+          <span class="cap"><b class="tnum" id="poolCap">0</b>/<span id="poolMax">20</span></span>
+        </div>
+        <div class="cap-bar fu" aria-hidden="true"><i id="capFill"></i></div>
+        <div class="pool-scroll">
+          <ul class="pool-list" id="poolList" aria-live="polite"></ul>
+          <p class="pool-empty fu" id="poolEmpty">右甩商品卡，或按 <kbd>→</kbd>，商品会出现在这里。</p>
+
+          <details class="group fu" id="grpOut">
+            <summary><i class="gdot out"></i>淘汰 <span class="badge tnum" id="outCount">0</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <ul class="mini-list" id="outList"></ul>
+          </details>
+          <details class="group fu" id="grpLater">
+            <summary><i class="gdot later"></i>稍后再看 <span class="badge tnum" id="laterCount">0</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <ul class="mini-list" id="laterList"></ul>
+          </details>
+        </div>
+        <button type="button" class="pill-btn wide fu" id="exportBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>导出候选池
+        </button>
+      </aside>
+    </main>
+
+    <!-- 移动端底部圆形导航 -->
+    <nav class="m-nav" aria-label="主导航">
+      <button type="button" class="nbtn active" data-nav="deck" aria-label="卡堆">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="7" width="14" height="14" rx="3.5"/><path d="M8 4h8"/></svg>
+      </button>
+      <button type="button" class="nbtn" data-nav="pool" aria-label="候选池">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3s-8.3-4.8-8.3-10.6A4.7 4.7 0 0 1 12 7a4.7 4.7 0 0 1 8.3 2.7c0 5.8-8.3 10.6-8.3 10.6z"/></svg>
+        <span class="nbadge tnum" id="navPool" hidden>0</span>
+      </button>
+      <button type="button" class="nbtn" data-nav="out" aria-label="淘汰">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>
+      </button>
+      <button type="button" class="nbtn" data-nav="set" aria-label="设置">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+    </nav>
+    <div class="scrim" id="scrim" hidden></div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastText"></span><button type="button" id="toastUndo">撤销</button></div>
+    <p class="sr-only" id="live" aria-live="polite"></p>
+  </div>
+
+  <script src="js/mock-data.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

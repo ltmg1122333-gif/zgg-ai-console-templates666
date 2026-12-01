@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>电商中控台 · 模板图库</title><style>
+:root{color-scheme:light;--paper:#f6f5ef;--ink:#202522;--sub:#56615b;--line:#d5d8cc;--lime:#d9ef89}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}main,header,footer{width:min(1480px,92%);margin:auto}header{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px;font-weight:650}.brand svg{width:23px;height:23px}header a,footer a{color:var(--ink);font-size:13px}a{text-decoration:none}.hero{display:flex;align-items:end;justify-content:space-between;gap:24px;margin:clamp(32px,5vw,72px) 0 32px}.hero h1{font-size:clamp(36px,5.2vw,74px);line-height:1.12;letter-spacing:-.06em;margin:0}.hero p{margin:10px 0 0;color:var(--sub)}.search{display:flex;align-items:center;gap:8px;border-bottom:1px solid #8d9b8b;width:min(290px,100%);padding:4px}.search input{border:0;background:none;min-height:42px;width:100%;color:var(--ink);font:inherit}nav{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line)}button{font:inherit;color:inherit;cursor:pointer}.filter{padding:8px 15px;border:1px solid var(--line);border-radius:99px;background:transparent;min-height:42px;font-size:14px}.filter[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}.results{font-size:13px;color:var(--sub);margin:18px 0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 24px}.card{display:block;min-width:0;color:inherit;border-radius:14px}.screen{position:relative;aspect-ratio:16/10;background:#dddeda;border-radius:14px;overflow:hidden;border:1px solid #20252212;isolation:isolate}.screen img{width:100%;height:100%;display:block;object-fit:cover}.meta{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:12px;color:var(--sub);font-size:12px}.meta b{font:600 10px system-ui;background:var(--lime);padding:2px 8px;border-radius:99px}.card h2{font-size:clamp(18px,1.6vw,24px);letter-spacing:-.04em;margin:3px 0 8px}.card:hover h2,header a:hover{text-decoration:underline}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #658a35;outline-offset:3px}.empty{padding:60px 16px;text-align:center}.empty button{border:1px solid var(--line);border-radius:24px;background:white;padding:10px 16px}footer{display:flex;align-items:center;justify-content:space-between;margin:48px auto 0;padding:22px 0;border-top:1px solid var(--line);color:var(--sub);font-size:13px}[hidden]{display:none!important}@media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.hero{align-items:start;flex-direction:column;margin:26px 0 18px;gap:12px}.search{width:100%}nav{flex-wrap:nowrap;overflow:auto}.filter{white-space:nowrap;min-height:44px}.grid{grid-template-columns:1fr;gap:26px}.screen{border-radius:10px}header{padding:13px 0}}
+.byline{display:inline-flex;align-items:center;gap:12px;margin-bottom:18px;padding:6px 7px 6px 18px;border-radius:12px;background:var(--ink);color:white;box-shadow:4px 4px 0 var(--lime);font-size:16px;font-weight:600}.byline a{display:inline-flex;align-items:center;min-height:44px;padding:2px 12px;line-height:1.2;color:var(--lime);font-size:clamp(26px,2.4vw,36px);font-weight:800;letter-spacing:.025em}.byline span,.byline i{display:inline-block}.byline i{display:grid;place-items:center;width:25px;height:25px;margin-left:12px;background:var(--lime);color:var(--ink);border-radius:50%;font:600 19px/1 system-ui;transition:transform .18s}.byline a:hover i,.byline a:focus-visible i{transform:translate(2px,-2px)}.rolling span{animation:roll-name .36s ease both}.rolling span:nth-child(2){animation-delay:45ms}.rolling span:nth-child(3){animation-delay:90ms}@keyframes roll-name{50%{transform:translateY(-4px) rotate(-14deg)}}@media(max-width:650px){.byline{gap:2px;margin-bottom:16px;padding:3px 3px 3px 13px}}@media(prefers-reduced-motion:reduce){.rolling span{animation:none}}
+.library-title{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px}.update-tag{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;padding:7px 16px;border-radius:12px;background:var(--lime);color:var(--ink);font-size:clamp(24px,2.25vw,34px);font-weight:800;line-height:1.2}.update-tag::before{content:"";width:8px;height:8px;border-radius:50%;background:#35572b}@media(max-width:650px){.library-title{column-gap:8px}.update-tag{padding:6px 12px;font-size:24px}}
+</style></head><body><header><span class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="11" height="11" rx="2"/><rect x="13" width="11" height="11" rx="2" fill="#859e56"/><rect y="13" width="11" height="11" rx="2" fill="#859e56"/><rect x="13" y="13" width="11" height="11" rx="2"/></svg>AI Console Templates</span><a href="ROADMAP.md">查看路线图 ↗</a></header><main><section class="hero"><div><span class="byline">作者：<a id="author" href="https://github.com/zarockfat" aria-label="张滚滚的 GitHub 主页"><span>张</span><span>滚</span><span>滚</span><i aria-hidden="true">↗</i></a></span><div class="library-title"><h1>AI电商中控台模版库</h1><span class="update-tag">持续更新</span></div><p>40 套可离线运行的工作台，按业务环节浏览。</p></div><label class="search">⌕ <input id="q" type="search" aria-label="搜索模板" placeholder="搜索模板名称、编号或功能"></label></section><nav aria-label="业务分类"><button class="filter" data-group="" aria-pressed="true">全部</button><button class="filter" data-group="A">选品与市场</button><button class="filter" data-group="B">商品上架</button><button class="filter" data-group="C">图片与视频内容</button><button class="filter" data-group="D">发布与自媒体 IP</button><button class="filter" data-group="E">广告与增长</button><button class="filter" data-group="F">活动与会员</button><button class="filter" data-group="G">订单、物流与仓储</button><button class="filter" data-group="H">客服与售后</button><button class="filter" data-group="I">财务与全局经营</button></nav><p class="results" aria-live="polite" id="count"></p><div class="grid">
+    <a class="card" href="templates/02-image-qc/index.html" aria-labelledby="title-02" data-group="C" data-find="02 商品图质检与返修台 图片与视频内容 米白底+橙色光晕，照片上的浮动标签与生长连线，分段弧形进度环 点问题，原图和成图同步定位放大；修复后复检环逐段点亮">
+      <div class="screen"><img src="docs/previews/02.jpg" loading="lazy" width="1280" height="800" alt=""></div>
+      <div class="meta"><span>02 / 图片与视频内容</span></div>
+      <h2 id="title-02">商品图质检与返修台</h2>
+    </a>
+    <a class="card" href="templates/12-launch-visual/index.html" aria-labelledby="title-12" data-group="C" data-find="12 新品首发视觉台 图片与视频内容 每款商品一种整屏底色、3D 倾斜轮播、圆形扩散换色 切换新品时底色圆形扩散过渡，点主图展开详情">
+      <div class="screen"><img src="docs/previews/12.jpg" loading="lazy" width="1280" height="800" alt=""></div>
+      <div class="meta"><span>12 / 图片与视频内容</span></div>
+      <h2 id="title-12">新品首发视觉台</h2>
+    </a>
+    <a class="card" href="templates/13-scene-studio/index.html" aria-labelledby="title-13" data-group="C" data-find="13 AI 场景图生成台 图片与视频内容 天蓝满屏、大字与抠图前后穿插、荧光黄徽章 商品抠图放进场景，标题文字一前一后包住商品">
+      <div class="screen"><img src="docs/previews/13.jpg" loading="lazy" width="1280" height="800" alt=""></div>
+      <div class="meta"><span>13 / 图片与视频内容</span></div>
+      <h2 id="title-13">AI 场景图生成台</h2>
+    </a>
+    <a class="card" href="templates/14-clip-editor/index.html" aria-labelledby="title-14" data-group="C" data-find="14 短视频剪辑台 图片与视频内容 晚霞渐变、Anton 超粗压缩字、渐进径向模糊的视频卡、调色矩阵 切换调色预设，视频卡实时换色，字幕逐行上升">
+      <div class="screen"><img src="docs/previews/14.jpg" loading="lazy" width="1280" height="800" alt=""></div>
+      <div class="meta"><span>14 / 图片与视频内容</span></div>
+      <h2 id="title-14">短视频剪辑台</h2>
+    </a>
+    <a class="card" href="templates/15-live-multicam/index.html" aria-labelledby="title-15" data-group="C" data-find="15 直播间多机位中控 图片与视频内容 2×3 视频宫格、液态玻璃状态钮、橙粉渐变主操作 点机位切主画面，麦克风和讲解状态同步">
+      <div class="screen"><img src="docs/previews/15.jpg" loading="lazy" width="1280" height="800" alt=""></div>
+      <div class="meta"><span>15 / 图片与视频内容</span></div>
+      <h2 id="title-15">直播间多机位中控</h2>
+    </a>
+    <a class="card" href="templates/16-asset-vault/index.html" aria-labelledby="title-16" data-group="C" data-find="16 素材资产库 图片与视频内容 近黑底紫色外发光、视频方块卡、彩色分类标签 素材方块悬停播放，按分类标签筛选">
+      <div class="screen"><img src="docs/previews/16.jpg" loading="lazy" width="1280" height="800" alt=""></div>
+      <div class="meta"><span>16 / 图片与视频内容</span></div>
+      <h2 id="title-16">素材资产库</h2>
+    </a>
+    <a class="card" href="templates/01-ops-monitor/index.html" aria-labelledby="title-01" data-group="I" data-find="01 店铺经营实时监控大屏 财务与全局经营 蓝红星云、毛玻璃卡、白色分时柱与淡色小数 故障染红整片星云，确认后店铺状态与背景联动恢复">
+      <div class="screen"><img src="docs/previews/01.jpg" loading="lazy" width="1280" height="800" alt=""></div>
+      <div class="meta"><span>01 / 财务与全局经营</span></div>
+      <h2 id="title-01">店铺经营实时监控大屏</h2>
+    </a>
+    <a class="card" href="templates/03-product-swipe/index.html" aria-labelledby="title-03" data-group="A" data-find="03 选品快筛台 选品与市场 白底彩色叠放卡堆、大圆角、黑色圆形导航 候选商品卡左右甩：右甩进候选池，左甩淘汰，下一张卡升起">
+      <div class="screen"><img src="docs/previews/03.jpg" loading="lazy" width="1280" height="800" alt=""></div>
+      <div class="meta"><span>03 / 选品与市场</span></div>
+      <h2 id="title-03">选品快筛台</h2>
+    </a>
+    <a class="card" href="templates/04-rival-watch/index.html" aria-labelledby="title-04" data-group="A" data-find="04 竞品监控墙 选品与市场 纵向照片卡、卡底被裁切的巨号名称、液态玻璃胶囊 竞品卡纵向滚动，价格变动时玻璃徽章闪烁">
+      <div class="screen"><img src="docs/previews/04.jpg" loading="lazy" width="1280" height="800" alt=""></div>
+      <div class="meta"><span>04 / 选品与市场</span></div>
+      <h2 id="title-04">竞品监控墙</h2>
+    </a>
+    <a class="card" href="templates/05-trend-galaxy/index.html" aria-labelledby="title-05" data-group="A" data-find="05 趋势热词星图 选品与市场 深紫黑、超粗紫色大写、幽灵大字背景、星云烟雾 热词在星云中漂浮，点词展开卡片堆，倒计时胶囊显示热度窗口">
+      <div class="screen"><img src="docs/previews/05.jpg" loading="lazy" width="1280" height="800" alt=""></div>
+      <div class="meta"><span>05 / 选品与市场</span></div>
+      <h2 id="title-05">趋势热词星图</h2>
+    </a>
+    <a class="card" href="templates/06-sourcing-compare/index.html" aria-labelledby="title-06" data-group="A" data-find="06 供应商比价台 选品与市场 暖调全幅背景、毛玻璃对比表、悬浮的奶油色推荐列 调整权重后，奶油色推荐列滑到得分最高的供应商">
+      <div class="screen"><img src="docs/previews/06.jpg" loading="lazy" width="1280" height="800" alt=""></div>
+      <div class="meta"><span>06 / 选品与市场</span></div>
+      <h2 id="title-06">供应商比价台</h2>
+    </a>
+    <a class="card" href="templates/07-margin-sandbox/index.html" aria-labelledby="title-07" data-group="A" data-find="07 利润测算沙盘 选品与市场 极简黑白、中心放大的商品轮播、数量加减器 切换商品、调采购量，单件利润和总利润实时滚动">
+      <div class="screen"><img src="docs/previews/07.jpg" loading="lazy" width="1280" height="800" alt=""></div>
+      <div class="meta"><span>07 / 选品与市场</span></div>
+      <h2 id="title-07">利润测算沙盘</h2>
+    </a>
+    <a class="card" href="templates/08-listing-pipeline/index.html" aria-labelledby="title-08" data-group="B" data-find="08 多平台上架流水线 商品上架 点阵舞台、玻璃工位、紫青薄荷色光轨 商品卡经过五站后分发到四个平台，补齐缺项后恢复上架">
+      <div class="screen"><img src="docs/previews/08.jpg" loading="lazy" width="1280" height="800" alt=""></div>
+      <div class="meta"><span>08 / 商品上架</span></div>
+      <h2 id="title-08">多平台上架流水线</h2>
+    </a>
+    <a class="card" href="templates/09-pdp-composer/index.html" aria-labelledby="title-09" data-group="B" data-find="09 详情页编排台 商品上架 横向排开的手机屏画廊、拖拽滚动 详情页各屏横向排开，拖拽调整顺序，方向键切换">
+      <div class="screen"><img src="docs/previews/09.jpg" loading="lazy" width="1280" height="800" alt=""></div>
+      <div class="meta"><span>09 / 商品上架</span></div>
+      <h2 id="title-09">详情页编排台</h2>
+    </a>
+    <a class="card" href="templates/10-sku-matrix/index.html" aria-labelledby="title-10" data-group="B" data-find="10 SKU 矩阵编辑器 商品上架 珊瑚桃色、同心圆背景、色块选择器、悬浮购物车胶囊 点色块切换 SKU，悬浮胶囊汇总已改价和改库存的数量">
+      <div class="screen"><img src="docs/previews/10.jpg" loading="lazy" width="1280" height="800" alt=""></div>
+      <div class="meta"><span>10 / 商品上架</span></div>
+      <h2 id="title-10">SKU 矩阵编辑器</h2>
+    </a>
+    <a class="card" href="templates/11-global-listing/index.html" aria-labelledby="title-11" data-group="B" data-find="11 多语言 Listing 工作台 商品上架 夜景视频底、Garamond 窄衬线发光斜体、订阅定价卡 切换站点，标题以模糊揭示逐行换成对应语言">
+      <div class="screen"><img src="docs/previews/11.jpg" loading="lazy" width="1280" height="800" alt=""></div>
+      <div class="meta"><span>11 / 商品上架</span></div>
+      <h2 id="title-11">多语言 Listing 工作台</h2>
+    </a>
+    <a class="card" href="templates/17-publish-scheduler/index.html" aria-labelledby="title-17" data-group="D" data-find="17 多平台发布调度台 发布与自媒体 IP 近黑漂移液态色块、深蓝毛玻璃卡、区间日历和时段选择 拖选日期区间和时段，排期卡琥珀呼吸提示">
+      <div class="screen"><img src="docs/previews/17.jpg" loading="lazy" width="1280" height="800" alt=""></div>
+      <div class="meta"><span>17 / 发布与自媒体 IP</span></div>
+      <h2 id="title-17">多平台发布调度台</h2>
+    </a>
+    <a class="card" href="templates/18-creator-cockpit/index.html" aria-labelledby="title-18" data-group="D" data-find="18 自媒体 IP 驾驶舱 发布与自媒体 IP Hammersmith 粗体大写、品牌红、人物抠图压在巨号名字上 切换账号，人像和巨名同步滑入，数据卡跟着更新">
+      <div class="screen"><img src="docs/previews/18.jpg" loading="lazy" width="1280" height="800" alt=""></div>
+      <div class="meta"><span>18 / 发布与自媒体 IP</span></div>
+      <h2 id="title-18">自媒体 IP 驾驶舱</h2>
+    </a>
+    <a class="card" href="templates/19-creator-crm/index.html" aria-labelledby="title-19" data-group="D" data-find="19 达人合作看板 发布与自媒体 IP 紫色底、视频首屏、筛选胶囊、嘉宾卡和 FAQ 卡 按标签筛达人卡，合作阶段用手风琴卡展开">
+      <div class="screen"><img src="docs/previews/19.jpg" loading="lazy" width="1280" height="800" alt=""></div>
+      <div class="meta"><span>19 / 发布与自媒体 IP</span></div>
+      <h2 id="title-19">达人合作看板</h2>
+    </a>
+    <a class="card" href="templates/20-review-showcase/index.html" aria-labelledby="title-20" data-group="D" data-find="20 评价与买家秀精选台 发布与自媒体 IP 暖棕+奶油金、Manrope 细体、竖排侧标、打字机文字 精选评价逐字打出，日期卡排队等待发布">
+      <div class="screen"><img src="docs/previews/20.jpg" loading="lazy" width="1280" height="800" alt=""></div>
+      <div class="meta"><span>20 / 发布与自媒体 IP</span></div>
+      <h2 id="title-20">评价与买家秀精选台</h2>
+    </a>
+    <a class="card" href="templates/21-ads-cockpit/index.html" aria-labelledby="title-21" data-group="E" data-find="21 广告投放驾驶舱 广告与增长 浅色底、Inter 可变字重、手风琴联动柱图、数字补间 展开广告计划，右侧 ROI 柱和数字平滑补间">
+      <div class="screen"><img src="docs/previews/21.jpg" loading="lazy" width="1280" height="800" alt=""></div>
+      <div class="meta"><span>21 / 广告与增长</span></div>
+      <h2 id="title-21">广告投放驾驶舱</h2>
+    </a>
+    <a class="card" href="templates/22-bid-console/index.html" aria-labelledby="title-22" data-group="E" data-find="22 关键词竞价台 广告与增长 Didone 衬线标题、深灰搜索框、横向卡片、Curated 徽章 搜索关键词，横滑关键词卡，推荐词带徽章">
+      <div class="screen"><img src="docs/previews/22.jpg" loading="lazy" width="1280" height="800" alt=""></div>
+      <div class="meta"><span>22 / 广告与增长</span></div>
+      <h2 id="title-22">关键词竞价台</h2>
+    </a>
+    <a class="card" href="templates/23-attribution-funnel/index.html" aria-labelledby="title-23" data-group="E" data-find="23 归因漏斗分析台 广告与增长 品牌橙满版、竖向细网格线、[12+] 方括号数字 网格列就是漏斗阶段，点阶段数字展开渠道明细">
+      <div class="screen"><img src="docs/previews/23.jpg" loading="lazy" width="1280" height="800" alt=""></div>
+      <div class="meta"><span>23 / 广告与增长</span></div>
+      <h2 id="title-23">归因漏斗分析台</h2>
+    </a>
+    <a class="card" href="templates/24-audience-lab/index.html" aria-labelledby="title-24" data-group="E" data-find="24 人群包实验室 广告与增长 模糊照片底、液态玻璃多选卡、金色光晕语音钮、滑动确认 多选人群标签，滑块确认后生成人群包">
+      <div class="screen"><img src="docs/previews/24.jpg" loading="lazy" width="1280" height="800" alt=""></div>
+      <div class="meta"><span>24 / 广告与增长</span></div>
+      <h2 id="title-24">人群包实验室</h2>
+    </a>
+    <a class="card" href="templates/25-war-room/index.html" aria-labelledby="title-25" data-group="F" data-find="25 大促作战室 活动与会员 深色照片底、超紧字距巨号数字、红金对比、速度揭示 GMV 和倒计时巨号计数，整点战报用速度揭示刷新">
+      <div class="screen"><img src="docs/previews/25.jpg" loading="lazy" width="1280" height="800" alt=""></div>
+      <div class="meta"><span>25 / 活动与会员</span></div>
+      <h2 id="title-25">大促作战室</h2>
+    </a>
+    <a class="card" href="templates/26-campaign-calendar/index.html" aria-labelledby="title-26" data-group="F" data-find="26 活动日历编排台 活动与会员 浅灰+柠檬黄光团、白色毛玻璃卡、分段比例条、深色任务面板 拖动活动阶段分段条，日程卡和任务面板联动">
+      <div class="screen"><img src="docs/previews/26.jpg" loading="lazy" width="1280" height="800" alt=""></div>
+      <div class="meta"><span>26 / 活动与会员</span></div>
+      <h2 id="title-26">活动日历编排台</h2>
+    </a>
+    <a class="card" href="templates/27-promo-builder/index.html" aria-labelledby="title-27" data-group="F" data-find="27 优惠玩法配置器 活动与会员 粉色水彩、毛玻璃卡片形变、粒子转场 分步配置券和满减，卡片形变到下一步，最后生成到手价小票">
+      <div class="screen"><img src="docs/previews/27.jpg" loading="lazy" width="1280" height="800" alt=""></div>
+      <div class="meta"><span>27 / 活动与会员</span></div>
+      <h2 id="title-27">优惠玩法配置器</h2>
+    </a>
+    <a class="card" href="templates/28-loyalty-club/index.html" aria-labelledby="title-28" data-group="F" data-find="28 会员积分与权益 活动与会员 深咖暖橙、月桂叶徽章、液态玻璃折射按钮 会员等级和成就展示，玻璃按钮折射背后画面">
+      <div class="screen"><img src="docs/previews/28.jpg" loading="lazy" width="1280" height="800" alt=""></div>
+      <div class="meta"><span>28 / 活动与会员</span></div>
+      <h2 id="title-28">会员积分与权益</h2>
+    </a>
+    <a class="card" href="templates/29-order-command/index.html" aria-labelledby="title-29" data-group="G" data-find="29 订单指挥中心 订单、物流与仓储 浅青底、白色大圆角卡、侧边圆形导航、格子计数、30 根柱 订单状态格逐格点亮，分时订单柱图">
+      <div class="screen"><img src="docs/previews/29.jpg" loading="lazy" width="1280" height="800" alt=""></div>
+      <div class="meta"><span>29 / 订单、物流与仓储</span></div>
+      <h2 id="title-29">订单指挥中心</h2>
+    </a>
+    <a class="card" href="templates/30-parcel-map/index.html" aria-labelledby="title-30" data-group="G" data-find="30 物流追踪地图 订单、物流与仓储 深青+明黄、Barlow Condensed 压缩大写、航线描线 航线逐条描出，包裹箭头沿线移动，运输图标漂浮">
+      <div class="screen"><img src="docs/previews/30.jpg" loading="lazy" width="1280" height="800" alt=""></div>
+      <div class="meta"><span>30 / 订单、物流与仓储</span></div>
+      <h2 id="title-30">物流追踪地图</h2>
+    </a>
+    <a class="card" href="templates/31-warehouse-map/index.html" aria-labelledby="title-31" data-group="G" data-find="31 仓储库位视图 订单、物流与仓储 全幅影像+毛玻璃卡、L 角标平面图、滑块计算器 点平面图库位看库存，拖滑块模拟补货后的占用">
+      <div class="screen"><img src="docs/previews/31.jpg" loading="lazy" width="1280" height="800" alt=""></div>
+      <div class="meta"><span>31 / 订单、物流与仓储</span></div>
+      <h2 id="title-31">仓储库位视图</h2>
+    </a>
+    <a class="card" href="templates/32-stock-forecast/index.html" aria-labelledby="title-32" data-group="G" data-find="32 库存与补货预测 订单、物流与仓储 风暴照片+液态玻璃、波形先描线后填充、镜面扫光 预测曲线先描线后填充，切换 SKU 时重绘">
+      <div class="screen"><img src="docs/previews/32.jpg" loading="lazy" width="1280" height="800" alt=""></div>
+      <div class="meta"><span>32 / 订单、物流与仓储</span></div>
+      <h2 id="title-32">库存与补货预测</h2>
+    </a>
+    <a class="card" href="templates/33-freight-desk/index.html" aria-labelledby="title-33" data-group="G" data-find="33 跨境头程与清关台 订单、物流与仓储 与 30 同一套 CARGOX 视觉的单屏纵向滚动版 头程节点随滚动逐个揭示">
+      <div class="screen"><img src="docs/previews/33.jpg" loading="lazy" width="1280" height="800" alt=""></div>
+      <div class="meta"><span>33 / 订单、物流与仓储</span></div>
+      <h2 id="title-33">跨境头程与清关台</h2>
+    </a>
+    <a class="card" href="templates/34-agent-desk/index.html" aria-labelledby="title-34" data-group="H" data-find="34 AI 客服工作台 客服与售后 桃色底、细体大标题、照片卡、视频问诊+聊天气泡 会话中插入 AI 建议卡和订单要点">
+      <div class="screen"><img src="docs/previews/34.jpg" loading="lazy" width="1280" height="800" alt=""></div>
+      <div class="meta"><span>34 / 客服与售后</span></div>
+      <h2 id="title-34">AI 客服工作台</h2>
+    </a>
+    <a class="card" href="templates/35-aftersales-flow/index.html" aria-labelledby="title-35" data-group="H" data-find="35 售后工单流转台 客服与售后 背景取当前卡片模糊图、文件夹标签页、透视卡堆 下滑处理完的工单，下一张升起">
+      <div class="screen"><img src="docs/previews/35.jpg" loading="lazy" width="1280" height="800" alt=""></div>
+      <div class="meta"><span>35 / 客服与售后</span></div>
+      <h2 id="title-35">售后工单流转台</h2>
+    </a>
+    <a class="card" href="templates/36-review-rootcause/index.html" aria-labelledby="title-36" data-group="H" data-find="36 差评归因台 客服与售后 视频底+色彩叠层、玻璃卡、表情选择、正负百分比 按情绪表情筛差评，因素卡显示正负影响百分比">
+      <div class="screen"><img src="docs/previews/36.jpg" loading="lazy" width="1280" height="800" alt=""></div>
+      <div class="meta"><span>36 / 客服与售后</span></div>
+      <h2 id="title-36">差评归因台</h2>
+    </a>
+    <a class="card" href="templates/37-reconcile/index.html" aria-labelledby="title-37" data-group="I" data-find="37 财务对账台 财务与全局经营 浅灰底马卡龙 bento 拼贴、平台接入胶囊、完成 toast 对账完成 toast 弹出，各平台账单胶囊依次接入">
+      <div class="screen"><img src="docs/previews/37.jpg" loading="lazy" width="1280" height="800" alt=""></div>
+      <div class="meta"><span>37 / 财务与全局经营</span></div>
+      <h2 id="title-37">财务对账台</h2>
+    </a>
+    <a class="card" href="templates/38-pnl-board/index.html" aria-labelledby="title-38" data-group="I" data-find="38 经营利润看板 财务与全局经营 近黑人像照片底、毛玻璃四列卡、环形图 损益卡片磨砂浮在照片上，增长环逐步闭合">
+      <div class="screen"><img src="docs/previews/38.jpg" loading="lazy" width="1280" height="800" alt=""></div>
+      <div class="meta"><span>38 / 财务与全局经营</span></div>
+      <h2 id="title-38">经营利润看板</h2>
+    </a>
+    <a class="card" href="templates/39-store-fleet/index.html" aria-labelledby="title-39" data-group="I" data-find="39 多店铺总控台 财务与全局经营 薄荷绿+森林绿+橙、大数字头像堆、卡片弹入 店铺卡按评分弹入排列，异常店铺置顶">
+      <div class="screen"><img src="docs/previews/39.jpg" loading="lazy" width="1280" height="800" alt=""></div>
+      <div class="meta"><span>39 / 财务与全局经营</span></div>
+      <h2 id="title-39">多店铺总控台</h2>
+    </a>
+    <a class="card" href="templates/40-ops-nexus/index.html" aria-labelledby="title-40" data-group="I" data-find="40 AI 运营指挥中枢 财务与全局经营 浅灰三联卡、橙色汇聚光带、AI 自动化提示卡 多个智能体的结果汇聚成一条决策光带，中心卡先入场">
+      <div class="screen"><img src="docs/previews/40.jpg" loading="lazy" width="1280" height="800" alt=""></div>
+      <div class="meta"><span>40 / 财务与全局经营</span><b>FINALE</b></div>
+      <h2 id="title-40">AI 运营指挥中枢</h2>
+    </a></div><div class="empty" id="empty" hidden><p>没有找到符合条件的模板。</p><button id="clear">清除筛选</button></div></main><footer><span>MIT 开源 · 本地演示数据</span><a href="#top">返回顶部 ↑</a></footer><script>
+const cards=[...document.querySelectorAll('.card')],filters=[...document.querySelectorAll('.filter')],q=document.getElementById('q');let group='';
+function filter(){const term=q.value.trim().toLowerCase();let n=0;cards.forEach(c=>{c.hidden=!!((group&&c.dataset.group!==group)||(term&&!c.dataset.find.toLowerCase().includes(term)));if(!c.hidden)n++});document.getElementById('count').textContent='显示 '+n+' 套模板';document.getElementById('empty').hidden=!!n;filters.forEach(b=>b.setAttribute('aria-pressed',b.dataset.group===group))}
+filters.forEach(b=>b.onclick=()=>{group=b.dataset.group;filter()});q.oninput=filter;document.getElementById('clear').onclick=()=>{q.value='';group='';filter()};filter();
+const author=document.getElementById('author');
+author.addEventListener('click',event=>{
+  if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  event.preventDefault();
+  if(author.classList.contains('rolling'))return;
+  author.classList.add('rolling');
+  setTimeout(()=>{author.classList.remove('rolling');location.assign(author.href)},460);
+});
+</script></body></html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>29 · 订单指挥中心</title>
+    <link rel="stylesheet" href="css/kit.css" />
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <span class="brand">29 / 订单指挥中心</span
+        ><span class="demo">DEMO · 演示数据</span
+        ><button id="reset">重置演示</button>
+      </header>
+      <nav id="rail" aria-label="工作区">
+        <b class="logo" aria-hidden="true">⠿</b
+        ><button data-go="hero" aria-label="订单概览">⌂</button
+        ><button data-go="shipping" aria-label="发货进度">▦</button
+        ><button data-go="exceptions" aria-label="异常挂起">⚑</button
+        ><button data-go="hourCard" aria-label="分时订单">▥</button>
+      </nav>
+      <main>
+        <div class="row greeting">
+          <div>
+            <h1>你好，运营组！</h1>
+            <p>看看今天的订单情况。</p>
+          </div>
+          <form id="find">
+            <input
+              id="query"
+              placeholder="搜索订单号，如 #2846"
+              aria-label="搜索订单号"
+            /><button aria-label="查找订单">⌕</button>
+          </form>
+        </div>
+        <div class="grid">
+          <section id="hero" class="card">
+            <small>今日订单</small>
+            <h2>今天已成交 <b>2,846</b> 单</h2>
+            <button id="stream" aria-label="查看实时流">▷</button>
+            <div class="row">
+              <span>客服在线 · 12 人</span
+              ><button class="primary" id="handle">处理异常单 →</button>
+            </div>
+          </section>
+          <section class="card" id="shipping">
+            <div class="row">
+              <h2>发货状态</h2>
+              <b id="well">✓ 进度良好</b>
+            </div>
+            <div id="boxes" role="img"></div>
+            <div class="row">
+              <div id="ranges"></div>
+              <div><strong id="ratio"></strong><small>已发</small></div>
+            </div>
+          </section>
+          <section class="card" id="exceptions">
+            <h2>异常挂起</h2>
+            <div id="groups"></div>
+          </section>
+          <section class="card" id="hourCard">
+            <h2>分时订单</h2>
+            <div id="bars"></div>
+            <p id="hourTip"></p>
+            <strong id="orderSum"></strong> 单
+          </section>
+          <section class="card" id="speed">
+            <h2>履约时效</h2>
+            <svg viewBox="0 0 250 80" role="img" aria-label="履约时效变化">
+              <path
+                d="M2 62 Q20 62 33 35T65 38T99 50T135 22T166 35T202 22T248 14"
+                pathLength="1"
+              /></svg
+            ><strong id="hours"></strong> 小时
+          </section>
+        </div>
+        <p class="liveMsg" role="status" id="msg"></p>
+      </main>
+      <footer>
+        <span>全部数据均为本地模拟</span
+        ><a href="../../index.html">← 返回模板合集</a>
+      </footer>
+    </div>
+    <dialog id="dialog">
+      <button id="close" class="close" aria-label="关闭">关闭 ×</button>
+      <div id="dialogBody"></div>
+    </dialog>
+    <script src="js/mock-data.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

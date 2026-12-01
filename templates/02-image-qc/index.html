@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#282828">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%228%22 fill=%22%23FE9B66%22/%3E%3C/svg%3E">
+  <title>02 · 商品图质检与返修台 — AI Console Templates</title>
+  <link rel="stylesheet" href="css/kit.css">
+  <link rel="stylesheet" href="css/qc.css">
+</head>
+<body>
+  <div class="app">
+    <div class="surface">
+      <header class="top">
+        <div class="brand">
+          <span class="logo" aria-hidden="true"></span>
+          <div>
+            <b>商品图质检台</b>
+            <span class="crumb">02 · IMAGE QC</span>
+          </div>
+        </div>
+        <div class="product" id="productInfo"></div>
+        <div class="top-right">
+          <span class="demo">DEMO · 演示数据</span>
+          <span class="verdict" id="verdict" data-state="pending"><i></i><span>待复检</span></span>
+        </div>
+      </header>
+
+      <main class="main">
+        <aside class="side">
+          <section class="card score" aria-label="质检得分">
+            <div class="ring-wrap">
+              <svg class="ring" id="ring" viewBox="0 0 300 168" aria-hidden="true"></svg>
+              <div class="ring-center">
+                <span class="ring-date" id="ringTag">首轮质检</span>
+                <span class="ring-score"><b id="scoreNum">0</b><small>分</small></span>
+                <span class="ring-sub" id="scoreSub">0 / 10 项通过</span>
+              </div>
+            </div>
+            <ul class="checks" id="checks"></ul>
+          </section>
+
+          <section class="issues" aria-label="检出问题">
+            <div class="sec-head">
+              <h2>检出问题</h2>
+              <span id="issueCount">4</span>
+            </div>
+            <div class="issue-list" id="issueList" role="listbox" aria-label="点击问题，两张图同步定位"></div>
+          </section>
+        </aside>
+
+        <section class="stage" aria-label="对比视图">
+          <div class="toolbar">
+            <div class="focus-chip"><span>聚焦</span><b id="focusLabel">全图</b></div>
+            <div class="zoom">
+              <button type="button" class="tbtn" id="zoomOut" aria-label="缩小">−</button>
+              <span id="zoomPct" class="tnum">100%</span>
+              <button type="button" class="tbtn" id="zoomIn" aria-label="放大">+</button>
+              <button type="button" class="tbtn wide" id="fitBtn">全图</button>
+            </div>
+            <span class="hint">拖动平移 · 滚轮缩放 · 两图同步</span>
+          </div>
+
+          <div class="viewers">
+            <figure class="viewer" id="vRef">
+              <figcaption><span class="tag">原图</span>实拍参考<small>白底 · 无修改</small></figcaption>
+              <div class="canvas" data-tone="light">
+                <svg class="layer" preserveAspectRatio="xMidYMid meet" aria-label="实拍原图"></svg>
+                <div class="labels"></div>
+              </div>
+            </figure>
+
+            <figure class="viewer" id="vAi">
+              <figcaption>
+                <span class="tag ai">AI</span>场景成图
+                <div class="seg" role="radiogroup" aria-label="修复前后">
+                  <button type="button" role="radio" data-v="before" aria-checked="true">修复前</button>
+                  <button type="button" role="radio" data-v="after" aria-checked="false">修复后</button>
+                </div>
+              </figcaption>
+              <div class="canvas" data-tone="dark">
+                <svg class="layer before" preserveAspectRatio="xMidYMid meet" aria-label="AI 成图，修复前"></svg>
+                <svg class="layer after" preserveAspectRatio="xMidYMid meet" aria-label="AI 成图，修复后"></svg>
+                <div class="scan" aria-hidden="true"></div>
+                <div class="labels"></div>
+              </div>
+            </figure>
+          </div>
+
+          <div class="detail card" id="detail" aria-live="polite"></div>
+        </section>
+      </main>
+    </div>
+
+    <nav class="dock" aria-label="操作">
+      <div class="dock-pill">
+        <button type="button" class="dbtn" id="fixAllBtn"><span>一键修复</span></button>
+        <button type="button" class="dbtn main" id="recheckBtn" aria-label="执行复检">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M4 12h16"/></svg>
+          <span>执行复检</span>
+        </button>
+        <button type="button" class="dbtn" id="resetBtn"><span>重置演示</span></button>
+      </div>
+      <p class="dock-note">全部图片、问题与复检结果均为本地模拟 · <a href="../../index.html">返回模板合集</a></p>
+    </nav>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="js/mock-data.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/qc.js"></script>
+</body>
+</html>
