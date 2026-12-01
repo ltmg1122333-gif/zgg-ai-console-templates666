@@ -12,7 +12,7 @@ for gid, gname in r.GROUPS:
     md.append(f"| | **{gid} · {gname}** | | | |")
     for no, group, name, bg, accent, style, feature, status in r.T:
         if group == gid:
-            md.append(f"| {no} | [{name}]({r.LINKS[no]}) | {style} | {feature} | {ST[status]} |")
+            md.append(f"| {no} | [{name}](https://zarockfat.github.io/ai-console-templates/{r.LINKS[no]}) | {style} | {feature} | {ST[status]} |")
 md.append("")
 open(f"{ROOT}/ROADMAP.md", "w").write("\n".join(md))
 
