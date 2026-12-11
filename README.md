@@ -1,4 +1,4 @@
-# zgg-ai-console-templates · 张滚滚的开源AI电商中控台模版库
+# 张滚滚的开源AI电商中控台模版库 · Zhang Gungun's Open-Source AI E-commerce Console Template Library (zgg-ai-console-templates)
 
 作者：[张滚滚](https://github.com/zarockfat)。这是一套开源 AI 电商中控台模板库，包含 40 套可以直接用浏览器打开的电商工作台，覆盖选品、上架、广告、履约和财务，内置本地演示数据。
 
